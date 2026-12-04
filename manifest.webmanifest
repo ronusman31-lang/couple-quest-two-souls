@@ -1,0 +1,9 @@
+{
+  "name": "Couple Quest: The Two Souls",
+  "short_name": "Couple Quest",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#17142b",
+  "theme_color": "#7138b8",
+  "description": "Anime fantasy co-op adventure game"
+}

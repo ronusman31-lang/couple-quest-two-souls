@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#17142b"><link rel="manifest" href="manifest.webmanifest">
+<title>Couple Quest: The Two Souls</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101322;color:#fff;font-family:system-ui,Segoe UI,sans-serif;touch-action:none}
+#game{position:absolute;inset:0}canvas{display:block}
+#hud{position:absolute;inset:0;pointer-events:none}
+.panel{background:#17142bdc;border:1px solid #b9a4ff55;border-radius:13px;padding:9px 12px;backdrop-filter:blur(6px)}
+#top{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+#brand{font-weight:900;font-size:14px;letter-spacing:.5px}#stats{font-size:12px;color:#e6dcff;margin-top:4px}
+#actions{position:absolute;right:14px;bottom:22px;display:flex;flex-direction:column;gap:10px;pointer-events:auto}
+.action{width:68px;height:68px;border-radius:50%;border:1px solid #fff8;background:#6e45b8dd;color:white;font-weight:800;font-size:12px;box-shadow:0 5px 18px #0007}
+#attack{background:#c04462dd}#cam{background:#376d9ddd}
+#stick{position:absolute;left:20px;bottom:28px;width:132px;height:132px;border-radius:50%;background:#ffffff22;border:2px solid #ffffff55;pointer-events:auto}
+#nub{position:absolute;left:39px;top:39px;width:50px;height:50px;border-radius:50%;background:#eeeaffaa;border:2px solid white}
+#hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);font-size:11px;color:#fff;background:#17142bc9;padding:6px 10px;border-radius:20px;white-space:nowrap}
+#menu{position:absolute;inset:0;background:linear-gradient(#11172add,#17142bf2);display:flex;align-items:center;justify-content:center;padding:18px;pointer-events:auto}
+#box{width:min(440px,100%);background:#211c3b;border:1px solid #a78bfa77;border-radius:22px;padding:22px;box-shadow:0 20px 80px #0009}
+h1{font-size:25px;margin:0 0 5px}p{color:#d1c8ed;font-size:13px;line-height:1.45}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid #75699a;background:#15132a;color:white;margin:6px 0 10px;font-size:16px}
+button.primary{width:100%;padding:13px;border:0;border-radius:11px;background:linear-gradient(90deg,#8256db,#ca579c);color:white;font-weight:800;font-size:15px;margin-top:6px}
+.small{font-size:11px;color:#b9afd7}
+#toast{position:absolute;top:80px;left:50%;transform:translateX(-50%);background:#17142be8;padding:9px 13px;border-radius:20px;font-size:12px;display:none;max-width:90%;text-align:center}
+#mobileNote{font-size:11px;color:#bdb2df;margin-top:12px}
+</style>
+</head>
+<body>
+<div id="game"></div>
+<div id="hud">
+ <div id="top"><div class="panel"><div id="brand">⚔️ COUPLE QUEST</div><div id="stats">HP 100 · Crystals 0 · Slimes 0</div></div><div class="panel" id="roomtag">SOLO MODE</div></div>
+ <div id="stick"><div id="nub"></div></div>
+ <div id="actions"><button class="action" id="cam">CAM<br>SWITCH</button><button class="action" id="attack">⚔️<br>ATTACK</button></div>
+ <div id="hint">Explore the forest · Find glowing crystals · Defeat slimes</div><div id="toast"></div>
+</div>
+<div id="menu"><div id="box">
+<h1>🌙 Couple Quest</h1><div style="font-weight:800;color:#d6aaff">THE TWO SOULS</div>
+<p>Explore an enchanted forest, collect soul crystals, and battle forest slimes. Switch between first-person and third-person views.</p>
+<label class="small">Your adventurer name</label><input id="playerName" maxlength="16" placeholder="Enter your name" value="Adventurer">
+<label class="small">Room code (leave blank to create a room)</label><input id="roomCode" maxlength="6" inputmode="numeric" placeholder="6-digit room code">
+<button class="primary" id="start">ENTER THE FOREST</button>
+<div id="mobileNote">Prototype build · Online co-op requires Firebase setup in app.js. Without it, solo mode is playable.</div>
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="app.js"></script>
+</body></html>
